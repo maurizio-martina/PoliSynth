@@ -47,16 +47,34 @@ rtl/        VHDL sources (top level: polisynth.vhd)
 
 ## Controls
 
-| Control   | Function                                              |
-|-----------|-------------------------------------------------------|
-| SW[3:0]   | Root note (0 = C ... 11 = B)                          |
-| SW[5:4]   | Number of octaves (2, 3 or 4)                         |
-| SW[9:6]   | Scale preset                                          |
-| KEY[0]    | Starting octave down (C1 minimum)                     |
-| KEY[1]    | Starting octave up (C5 maximum)                       |
-| KEY[2]    | Toggle pitch lock                                     |
-| KEY[3]    | Toggle sharp/flat naming of the root note             |
-| KEY[3]+KEY[0] | Reset                                             |
+## User Interface
+
+The on-board peripherals form a simple live menu system:
+
+| Control | Function |
+|---|---|
+| `KEY[0]` | Navigate menu (cycle through parameters) |
+| `KEY[1]` / `KEY[2]` | Decrement / Increment selected parameter |
+| `KEY[3]` | Select / confirm |
+| `SW[9:8]` | Coarse volume gain (0 / +6 / +12 / +18 dB) |
+| `SW[7:4]` | Preset selection |
+| `SW[3:0]` | Waveform mix / engine enable |
+| `HEX[5:0]` | Display: active menu, parameter value, waveform type, filter type |
+| `LEDR[9:2]` | Output peak level (proximity to saturation) |
+| `LEDR[1:0]` | Detune status (off = oscillators in tune) |
+| `ADC CH0 / CH1` | Filter 1 cut-off / damping factor |
+| `ADC CH2 / CH3` | Filter 2 cut-off / damping factor (independent mode) |
+
+**MIDI controls:**
+
+| MIDI message | Function |
+|---|---|
+| Note on / off | Voice allocation and release |
+| Pitch bend wheel | Smooth pitch modulation (±2 semitones) |
+| CC 1 (mod wheel) | Vibrato rate |
+| CC 7 (slider) | Vibrato depth |
+
+---
 
 ## Clocks
 
