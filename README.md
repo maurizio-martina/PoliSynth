@@ -1,88 +1,89 @@
-# PoliSynth 
+# PoliSynth
 
-PoliSynth is a MIDI polyphonic synthesizer for the Terasic
-DE1-SoC board. 
+**A 10-voice MIDI synthesizer written in VHDL for the Terasic DE1-SoC board (Intel Cyclone V FPGA).**
 
-## Overview
+PoliSynth is inspired by tone-wheel organs and by classic subtractive synthesizers. It plays up to 10 notes at once, each built from 9 oscillators laid out like organ drawbars. You can shape the sound with an ADSR envelope, two state-variable filters, vibrato and pitch bend. Everything runs in programmable logic: there is no processor and no software in the audio path.
 
-PoliSynth synthesizes up to **10 simultaneous notes**, each built from **9 independent oscillators** following the classic *drawbar* notation of tone-wheel organs. Sound shaping is provided by an exponential ADSR envelope, two cascaded second-order state-variable filters, a vibrato module and full pitch-bend support. The entire synthesis engine runs at **50 MHz** and outputs 24-bit stereo audio at **48 kHz** via a Wolfson WM8731 codec — no CPU, no operating system, no software DSP.
+---
 
 ## Features
 
-| Category | Details |
-|---|---|
-| **Polyphony** | 10 simultaneous notes (least-recently-used voice allocation) |
-| **Oscillators** | 9 per note, registers 16′ → 1′ (drawbar notation), individually settable amplitude |
-| **Waveforms** | Sine, triangle, square (5 %–95 % duty cycle), saw-tooth |
-| **Detune** | ±20 % on two configurable oscillators for chorus-like effect |
-| **ADSR** | Exponential envelope, 1 ms – 16 s (piecewise-linear approximation) |
-| **Filters** | 2 × 2nd-order state-variable (LP / HP / BP), cascadable, with dedicated filter ADSR |
-| **Vibrato** | Delay-line + DDS sine LFO; depth and rate from MIDI mod wheel and slider |
-| **Pitch bend** | Full MIDI pitch-bend wheel support via LUT-based multiplier |
-| **Anti-aliasing** | Optional 10-tap linear-phase FIR, cut-off 20 kHz, bypass-able |
-| **Presets** | Factory presets for classic tone-wheel organ registrations |
-| **MIDI** | Note on/off, pitch bend, controller (mod wheel, slider); UART 31.25 kbps |
-| **Audio output** | WM8731 codec, left-justified I²S, 48 kHz, 24-bit stereo |
-| **Clock** | 50 MHz synthesis engine; 12.288 MHz codec master clock (fractional PLL) |
+- **10-voice polyphony.** When all voices are busy, a new note takes the least recently used one.
+- **9 oscillators per voice**, laid out on the organ drawbar registers 16′, 5⅓′, 8′, 4′, 2⅔′, 2′, 1⅗′, 1⅓′ and 1′. They range from one octave below the fundamental (8′) to three octaves above it.
+- **Per-oscillator settings:** waveform (sine, triangle, square or saw-tooth), level, and duty cycle for the square wave.
+- **Detune.** The 16′ and 4′ oscillators can be moved to 8′ and detuned with two potentiometers, which gives a chorus effect.
+- **Factory presets** with classic organ drawbar settings, plus an optional key click.
+- **Amplitude envelope:** exponential ADSR, from about 1 ms to 16 s.
+- **Two second-order state-variable filters** (low-pass, high-pass or band-pass). Cut-off frequency and damping come from potentiometers, with a separate filter envelope on top. Filter 2 can follow filter 1 or work on its own.
+- **Vibrato** through a modulated delay line. The MIDI modulation wheel (CC 1) sets the rate and the slider (CC 7) sets the depth.
+- **Pitch bend** from the MIDI pitch wheel.
+- **Optional anti-aliasing filter.** The synthesis engine runs at 50 MHz, then the signal is downsampled and filtered by a 10-tap FIR before the codec. A switch turns this stage on or off.
+- **Audio output** through the on-board WM8731 codec: 48 kHz, 24-bit.
+
+The MIDI decoder handles only part of the MIDI protocol: note on/off, pitch bend, and control change messages for controllers 0–7.
 
 ---
 
-## Hardware Requirements
+## Hardware
 
-| Item | Details |
+| Item | Notes |
 |---|---|
-| **FPGA board** | Terasic DE1-SoC, **revision F or later** (required for LTC2308 ADC) |
-| **EDA tool** | Intel Quartus Prime |
-| **MIDI controller** | Any class-compliant MIDI keyboard with DIN-5 MIDI OUT (tested: Alesis Q49 Mark-I) |
-| **MIDI adapter** | Custom MIDI-UART adapter PCB (optoisolator 6N137, see `hardware/` folder) |
-| **Potentiometers** | 4 × linear potentiometer connected to ADC channels 0–3 for filter control |
-| **Audio output** | Headphones or powered speakers via 3.5 mm jack |
+| Terasic DE1-SoC | Revision F or later, which has the LTC2308 ADC the design uses. |
+| MIDI controller | Any keyboard with a 5-pin DIN MIDI OUT. Tested with an Alesis Q49 Mark-I. |
+| MIDI input adapter | Optocoupler interface between the MIDI DIN socket and the FPGA. The MIDI serial line goes to `GPIO_1[35]`. |
+| Potentiometers | 6 of the 8 ADC channels are used (0–3 and 6–7); channels 4 and 5 are free for future use. |
+| Headphones or speakers | On the board's Line Out jack. |
 
 ---
+
 ## Repository layout
 
 ```
-rtl/        VHDL sources (top level: polisynth.vhd)
+rtl/        VHDL sources (top level: midi_keyboard.vhd)
+hardware/   MIDI input adapter schematic (if published)
 ```
 
-## Controls
 
-## User Interface
+## Using it
 
-The on-board peripherals form a simple live menu system:
+### Push buttons
 
-| Control | Function |
+| Button | Action |
 |---|---|
-| `KEY[0]` | Navigate menu (cycle through parameters) |
-| `KEY[1]` / `KEY[2]` | Decrement / Increment selected parameter |
-| `KEY[3]` | Select / confirm |
-| `SW[9:8]` | Coarse volume gain (0 / +6 / +12 / +18 dB) |
-| `SW[7:4]` | Preset selection |
-| `SW[3:0]` | Waveform mix / engine enable |
-| `HEX[5:0]` | Display: active menu, parameter value, waveform type, filter type |
-| `LEDR[9:2]` | Output peak level (proximity to saturation) |
-| `LEDR[1:0]` | Detune status (off = oscillators in tune) |
-| `ADC CH0 / CH1` | Filter 1 cut-off / damping factor |
-| `ADC CH2 / CH3` | Filter 2 cut-off / damping factor (independent mode) |
+| `KEY1` / `KEY0` | Next / previous menu item |
+| `KEY3` / `KEY2` | Increase / decrease the selected value |
+| `KEY3` + `KEY0` together | Reset |
 
-**MIDI controls:**
+The menu, shown on `HEX5`–`HEX3`, gives access to the output gain, the waveform, level and duty cycle of each drawbar register, the amplitude ADSR, the filter type and on/off, and the filter envelope. The selected value is shown on `HEX2`–`HEX0`.
 
-| MIDI message | Function |
+### Switches
+
+| Switch | Function |
 |---|---|
-| Note on / off | Voice allocation and release |
-| Pitch bend wheel | Smooth pitch modulation (±2 semitones) |
-| CC 1 (mod wheel) | Vibrato rate |
-| CC 7 (slider) | Vibrato depth |
+| `SW9` | Anti-aliasing filter: `0` = on, `1` = bypassed |
+| `SW8` | Move the 16′ oscillator to 8′ (for detune) |
+| `SW7` | Move the 4′ oscillator to 8′ (for detune) |
+| `SW6` | Key click on/off |
+| `SW5`–`SW3` | Output level shift |
+| `SW2`–`SW0` | Preset (`000` = manual drawbar settings) |
+
+### LEDs
+
+- `LEDR9`–`LEDR2`: output level meter. The more LEDs are lit, the closer the signal is to clipping.
+- `LEDR1`–`LEDR0`: off when the two detunable oscillators are in tune.
+
+### ADC channels
+
+| Channel | Controls |
+|---|---|
+| 0, 1 | Filter 1 cut-off and damping (also filter 2 when it follows filter 1) |
+| 2, 3 | Filter 2 cut-off and damping, when it works on its own |
+| 6, 7 | Detune of the 16′ and 4′ oscillators |
 
 ---
 
-## Clocks
-
-- `CLOCK_50`: audio synthesis and codec interface, touch controller
-- 12.288 MHz (PLL `pll_audio`): WM8731 master clock
-
 ## License
 
-Copyright 2026 Maurizio Martina, Politecnico di Torino.
-Licensed under the Solderpad Hardware License v2.1
-(`SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1`). See `LICENSE`.
+Released under the [Solderpad Hardware License v2.1](LICENSE) (`SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1`).
+
+Copyright 2026 Maurizio MARTINA, Politecnico di Torino.
