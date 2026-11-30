@@ -40,6 +40,7 @@ The MIDI decoder handles only part of the MIDI protocol: note on/off, pitch bend
 
 ```
 rtl/        VHDL sources (top level: midi_keyboard.vhd)
+third_party/uart_for_fpga/  UART receiver (git submodule, see Third-party code)
 hardware/   MIDI input adapter schematic (if published)
 ```
 
@@ -82,8 +83,15 @@ The menu, shown on `HEX5`–`HEX3`, gives access to the output gain, the wavefor
 
 ---
 
+## Third-party code
+
+The UART receiver comes from **[uart_for_fpga](https://github.com/jakubcabal/uart_for_fpga)** by Jakub Cabal. It is used unmodified, as a git submodule pinned to release **v1.0**, and is distributed under its own MIT License. PoliSynth sets the MIDI baud rate (31 250 bit/s) through the UART's generics.
+
+---
+
+
 ## License
 
-Released under the [Solderpad Hardware License v2.1](LICENSE) (`SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1`).
+PoliSynth's own code (everything except `third_party/`) is released under the [Solderpad Hardware License v2.1](LICENSE) (`SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1`).
 
 Copyright 2026 Maurizio MARTINA, Politecnico di Torino.
