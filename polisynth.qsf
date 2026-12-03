@@ -684,10 +684,10 @@ set_global_assignment -name VHDL_FILE ./rtl/pll_audio.vhd
 set_global_assignment -name SDC_FILE polisynth.sdc
 set_global_assignment -name VHDL_FILE ./rtl/wav_gen.vhd
 set_global_assignment -name VHDL_FILE ./rtl/vibrato.vhd
-set_global_assignment -name VHDL_FILE ./third_party/uart_tx.vhd
-set_global_assignment -name VHDL_FILE ./third_party/uart_rx.vhd
-set_global_assignment -name VHDL_FILE ./third_party/uart_parity.vhd
-set_global_assignment -name VHDL_FILE ./third_party/uart.vhd
+set_global_assignment -name VHDL_FILE ./third_party/uart_for_fpga/source/comp/uart_parity.vhd
+set_global_assignment -name VHDL_FILE ./third_party/uart_for_fpga/source/comp/uart_tx.vhd
+set_global_assignment -name VHDL_FILE ./third_party/uart_for_fpga/source/comp/uart_rx.vhd
+set_global_assignment -name VHDL_FILE ./third_party/uart_for_fpga/source/uart.vhd
 set_global_assignment -name VHDL_FILE ./rtl/synth_one_note.vhd
 set_global_assignment -name VHDL_FILE ./rtl/synth_module_new10.vhd
 set_global_assignment -name VHDL_FILE ./rtl/second_order_filter.vhd
