@@ -39,7 +39,7 @@ The MIDI decoder handles only part of the MIDI protocol: note on/off, pitch bend
 ## Repository layout
 
 ```
-rtl/        VHDL sources (top level: midi_keyboard.vhd)
+rtl/        VHDL sources (top level: polisynth.vhd)
 third_party/uart_for_fpga/  UART receiver (git submodule, see Third-party code)
 hardware/   MIDI input adapter schematic (if published)
 ```
