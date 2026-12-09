@@ -4,6 +4,8 @@
 
 PoliSynth is inspired by tone-wheel organs and by classic subtractive synthesizers. It plays up to 10 notes at once, each built from 9 oscillators laid out like organ drawbars. You can shape the sound with an ADSR envelope, two state-variable filters, vibrato and pitch bend. Everything runs in programmable logic: there is no processor and no software in the audio path.
 
+NOTE: This implementation is far from optimized, as it is intended as a proof of concept.
+
 ---
 
 ## Features
