@@ -20,7 +20,7 @@
 -- Author     : Maurizio MARTINA
 -- Company    : Politecnico di Torino
 -- Created    : 2026-06-14
--- Last update: 2026-06-28
+-- Last update: 2026-12-21
 -- Platform   : Terasic DE1-SoC board
 -- Standard   : VHDL'93/02
 -------------------------------------------------------------------------------
@@ -66,9 +66,9 @@ begin  -- architecture beh
           DOUT0 <= (others => '1');          
         end if;
       when MODE_IS_WAV513 | MODE_IS_BAR513 | MODE_IS_DC513 =>     -- mode 5 1/3 wav/bar/dc
-        DOUT0 <= "0100100";
+        DOUT2 <= "0100100";
         DOUT1 <= "1001111";
-        DOUT2 <= "0000110";
+        DOUT0 <= "0000110";
       when MODE_IS_WAV8 | MODE_IS_BAR8 | MODE_IS_DC8 =>         -- mode 8 wav/bar/dc
         DOUT2 <= "0000000";
         DOUT1 <= (others => '1');

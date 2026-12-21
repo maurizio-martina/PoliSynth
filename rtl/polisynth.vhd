@@ -20,7 +20,7 @@
 -- Author     : Maurizio MARTINA
 -- Company    : Politecnico di Torino
 -- Created    : 2026-06-11
--- Last update: 2026-10-29
+-- Last update: 2026-12-21
 -- Platform   : Terasic DE1-SoC Board
 -- Standard   : VHDL'93/02
 -------------------------------------------------------------------------------
@@ -1439,7 +1439,7 @@ begin  -- architecture beh
       if (sFilter2_type_active = '1' and sKey_inc_en = '1' and sKey_dec_en = '0') then
         sFilter2_type <= sFilter2_type + '1' after tco;
       elsif (sFilter2_type_active = '1' and sKey_inc_en = '0' and sKey_dec_en = '1') then
-        sFilter1_type <= sFilter1_type - '1' after tco;
+        sFilter2_type <= sFilter2_type - '1' after tco;
       end if;            
     end if;
   end process;
