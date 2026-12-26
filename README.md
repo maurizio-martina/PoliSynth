@@ -7,7 +7,11 @@ PoliSynth is inspired by tone-wheel organs and by classic subtractive synthesize
 NOTE: This implementation is far from optimized, as it is intended as a proof of concept.
 
 [![Short project explanation](https://img.youtube.com/vi/sPbcfAmP6JQ/hqdefault.jpg)](https://youtu.be/sPbcfAmP6JQ)
+
 [![Short project demo](https://img.youtube.com/vi/4P86nnmPAGU/hqdefault.jpg)](https://youtu.be/4P86nnmPAGU)
+
+[![Charlie's Angels Theme - cover](https://img.youtube.com/vi/1npJk_yBz3o/hqdefault.jpg)](https://youtu.be/1npJk_yBz3o)
+
 
 ---
 
